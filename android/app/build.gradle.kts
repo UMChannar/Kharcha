@@ -1,8 +1,24 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+val keystorePropertiesFile = rootProject.file("key.properties")
+val keystoreProperties = Properties()
+val hasReleaseKeystore = keystorePropertiesFile.exists()
+if (hasReleaseKeystore) keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+
+val requireReleaseSigning = System.getenv("KHARCHA_REQUIRE_RELEASE_SIGNING") == "true"
+if (requireReleaseSigning && !hasReleaseKeystore) {
+    throw GradleException("Release signing is required (KHARCHA_REQUIRE_RELEASE_SIGNING=true) but android/key.properties was not found.")
+}
+
+fun keystoreProp(name: String): String =
+    keystoreProperties.getProperty(name)?.takeIf { it.isNotBlank() }
+        ?: throw GradleException("android/key.properties is missing '$name'.")
 
 android {
     namespace = "com.umchannar.kharcha"
@@ -29,11 +45,26 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                val store = file(keystoreProp("storeFile"))
+                if (!store.exists()) {
+                    throw GradleException("Keystore not found at the storeFile path in android/key.properties (use an absolute path; '~' is not expanded).")
+                }
+                storeFile = store
+                storePassword = keystoreProp("storePassword")
+                keyAlias = keystoreProp("keyAlias")
+                keyPassword = keystoreProp("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Uses android/key.properties when present; otherwise falls back to debug keys so
+            // `flutter run --release` works. CI sets KHARCHA_REQUIRE_RELEASE_SIGNING=true to forbid the fallback.
+            signingConfig = if (hasReleaseKeystore) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }
 }
