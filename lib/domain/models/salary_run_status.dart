@@ -1,0 +1,1 @@
+enum SalaryRunStatus { confirmed, skipped }

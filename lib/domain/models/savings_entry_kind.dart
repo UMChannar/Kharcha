@@ -1,0 +1,1 @@
+enum SavingsEntryKind { deposit, withdrawal }

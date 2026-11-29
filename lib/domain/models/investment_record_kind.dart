@@ -1,0 +1,1 @@
+enum InvestmentRecordKind { contribution, dividend }

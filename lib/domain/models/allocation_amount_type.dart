@@ -1,0 +1,1 @@
+enum AllocationAmountType { fixed, percentOfSalary }
