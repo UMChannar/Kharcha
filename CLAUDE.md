@@ -20,6 +20,12 @@ Flutter, drift (SQLite, `drift_flutter`), `provider` + `ChangeNotifier` (MVVM), 
 - Test: `/Users/umchannar/Development/flutter/bin/flutter test`
 - Run: `/Users/umchannar/Development/flutter/bin/flutter run -d <device>`
 
+## Releases
+- Tag-driven via `.github/workflows/release.yml` (tags `v*`). The tag must equal the pubspec version name, and the `+N` build number must increase every release.
+- Never create, read, print or commit `android/key.properties` or keystores, and never handle signing passwords (the user does).
+- CI sets `KHARCHA_REQUIRE_RELEASE_SIGNING=true`, so an unsigned release build fails.
+- Push only `main` and specific tags (`git push origin main vX.Y.Z`); never `--all`/`--mirror`, never push `local-history`.
+
 ## Hard rules
 - Money is `int` paisa. Never use `double` for amounts. Percent = integer basis points, rounded half-up. `double` only for display ratios.
 - Display via `MoneyFormatter` (lakh grouping: `Rs 1,23,456`). Parse via `MoneyParser`.

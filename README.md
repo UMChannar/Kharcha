@@ -12,6 +12,14 @@
 
 </div>
 
+## Download
+
+Android only: get the latest APK from the [Releases page](https://github.com/UMChannar/Kharcha/releases/latest).
+
+1. On your phone, download `kharcha-<version>.apk` from the latest release.
+2. Open the file. Android will ask you to allow installing from unknown sources for your browser or file manager; allow it.
+3. Updates install over the old version and keep your data.
+
 ## Screenshots
 
 | Home | Spending | Salary day | Savings | Invest |
@@ -92,6 +100,31 @@ Checks:
 flutter test
 flutter analyze
 ```
+
+## Releasing
+
+One-time setup:
+
+1. Create an upload keystore outside the repo (alias `upload`) and back it up somewhere safe.
+2. Create the gitignored `android/key.properties` from this template (`storeFile` must be an absolute path):
+
+   ```
+   storeFile=/absolute/path/to/kharcha-upload.jks
+   storePassword=<store password>
+   keyAlias=upload
+   keyPassword=<key password>
+   ```
+
+   Without this file, release builds fall back to debug signing.
+3. Add these repository secrets for CI: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+
+Each release:
+
+1. Bump `version:` in `pubspec.yaml` (raise the `+N` build number every time) and commit.
+2. Tag and push: `git tag vX.Y.Z`, then `git push origin main vX.Y.Z`. The tag must equal the pubspec version without `+N`.
+3. The workflow publishes `kharcha-X.Y.Z.apk` as a GitHub Release.
+
+If a run fails, delete the tag and any release, fix the problem, and tag again.
 
 ## Roadmap
 
