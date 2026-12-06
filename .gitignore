@@ -54,3 +54,6 @@ app.*.map.json
 
 # Gradle output created inside android/
 /android/build/
+
+# Local design prototypes and specs
+design/
