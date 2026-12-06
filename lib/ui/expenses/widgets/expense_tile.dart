@@ -11,15 +11,33 @@ class ExpenseTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final note = item.expense.note;
+    final hasNote = note != null && note.trim().isNotEmpty;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: CategoryAvatar(
         iconKey: item.category.iconKey,
         paletteIndex: item.category.paletteIndex,
       ),
-      title: Text(item.category.name),
-      subtitle: note == null ? null : Text(note),
+      title: Text(
+        hasNote ? note : item.category.name,
+        style: theme.textTheme.bodyMedium?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      subtitle: hasNote
+          ? Text(
+              item.category.name,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            )
+          : null,
       trailing: MoneyText(paisa: item.expense.amountPaisa),
       onTap: onTap,
     );

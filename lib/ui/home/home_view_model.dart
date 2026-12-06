@@ -91,6 +91,7 @@ class HomeViewModel extends ChangeNotifier {
   bool _monthLoaded = false;
   bool _recentLoaded = false;
   int _totalSavedPaisa = 0;
+  int _activePotCount = 0;
   PortfolioSummary _portfolio = PortfolioCalculator.summary(
     PortfolioData.empty,
   );
@@ -99,10 +100,12 @@ class HomeViewModel extends ChangeNotifier {
   List<SalaryRunSummary> _runs = const [];
   SalarySettings _settings = const SalarySettings(salaryDay: 1);
 
+  YearMonth get currentMonth => _month;
   int get monthTotalPaisa => _monthTotalPaisa;
   List<CategoryTotal> get topCategories => _topCategories;
   List<ExpenseWithCategory> get recent => _recent;
   int get totalSavedPaisa => _totalSavedPaisa;
+  int get activePotCount => _activePotCount;
   PortfolioSummary get portfolio => _portfolio;
   bool get isLoading => !(_monthLoaded && _recentLoaded);
   String? get errorMessage => _errorMessage;
@@ -168,6 +171,7 @@ class HomeViewModel extends ChangeNotifier {
   }
 
   void _onSavings(List<SavingsAccountBalance> pots) {
+    _activePotCount = pots.length;
     _totalSavedPaisa = pots.fold(0, (sum, p) => sum + p.balancePaisa);
     _notify();
   }

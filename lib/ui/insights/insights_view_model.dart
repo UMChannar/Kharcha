@@ -69,6 +69,13 @@ class InsightsViewModel extends ChangeNotifier {
         f = f.previous();
       }
       from = f;
+    } else if (_mode == InsightsMode.byCategory) {
+      to = _selectedMonth;
+      var f = to;
+      for (var i = 0; i < 5; i++) {
+        f = f.previous();
+      }
+      from = f;
     } else {
       from = _selectedMonth;
       to = _selectedMonth;
@@ -77,8 +84,17 @@ class InsightsViewModel extends ChangeNotifier {
         .watchInRange(from.start, to.endExclusive)
         .listen(
           (items) {
-            _categoryTotals = SpendingSummary.byCategory(items);
-            _dayTotals = SpendingSummary.byDay(items);
+            final monthItems = _mode == InsightsMode.byCategory
+                ? items
+                      .where(
+                        (e) =>
+                            YearMonth.fromDate(e.expense.spentOn) ==
+                            _selectedMonth,
+                      )
+                      .toList()
+                : items;
+            _categoryTotals = SpendingSummary.byCategory(monthItems);
+            _dayTotals = SpendingSummary.byDay(monthItems);
             _monthTotals = SpendingSummary.byMonth(items, from, to);
             _isLoading = false;
             _errorMessage = null;

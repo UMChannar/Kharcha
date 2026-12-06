@@ -8,6 +8,7 @@ import 'package:kharcha/data/repositories/salary_repository.dart';
 import 'package:kharcha/data/repositories/settings_repository.dart';
 import 'package:kharcha/domain/models/allocation_kind.dart';
 import 'package:kharcha/ui/common/amount_input_field.dart';
+import 'package:kharcha/ui/common/app_card.dart';
 import 'package:kharcha/ui/common/confirm_dialog.dart';
 import 'package:kharcha/ui/common/empty_state.dart';
 import 'package:kharcha/ui/common/error_banner.dart';
@@ -63,8 +64,9 @@ class _SalaryConfirmScreenState extends State<SalaryConfirmScreen> {
     }
     final message = vm.errorMessage;
     if (message != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     }
     Navigator.of(context).pop(result);
   }
@@ -129,15 +131,22 @@ class _SalaryConfirmScreenState extends State<SalaryConfirmScreen> {
                 padding: const EdgeInsets.all(AppSpacing.l),
                 children: [
                   if (draft != null) ...[
-                    AmountInputField(
-                      controller: _salaryController,
-                      label: 'Salary',
-                      onChanged: vm.setSalary,
+                    AppCard(
+                      child: AmountInputField(
+                        controller: _salaryController,
+                        label: 'Salary',
+                        onChanged: vm.setSalary,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.m),
+                    SpendingMoneyBar(
+                      salaryPaisa: draft.salaryPaisa,
+                      allocatedPaisa: draft.allocatedPaisa,
                     ),
                     const SizedBox(height: AppSpacing.l),
                     if (draft.lines.isEmpty)
                       const SizedBox(
-                        height: 200,
+                        height: 180,
                         child: EmptyState(
                           icon: Icons.rule_outlined,
                           message:
@@ -148,22 +157,30 @@ class _SalaryConfirmScreenState extends State<SalaryConfirmScreen> {
                     for (final kind in AllocationKind.values)
                       if (draft.lines.any((l) => l.kind == kind)) ...[
                         SectionHeader(title: kind.label),
-                        for (var i = 0; i < draft.lines.length; i++)
-                          if (draft.lines[i].kind == kind)
-                            AllocationLineTile(
-                              key: ValueKey(draft.lines[i].ruleId),
-                              line: draft.lines[i],
-                              onIncludedChanged: (v) =>
-                                  vm.setLineIncluded(i, v),
-                              onAmountChanged: (v) => vm.setLineAmount(i, v),
-                            ),
+                        AppCard(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.s,
+                            AppSpacing.m,
+                            AppSpacing.m,
+                            AppSpacing.xs,
+                          ),
+                          child: Column(
+                            children: [
+                              for (var i = 0; i < draft.lines.length; i++)
+                                if (draft.lines[i].kind == kind)
+                                  AllocationLineTile(
+                                    key: ValueKey(draft.lines[i].ruleId),
+                                    line: draft.lines[i],
+                                    onIncludedChanged: (v) =>
+                                        vm.setLineIncluded(i, v),
+                                    onAmountChanged: (v) =>
+                                        vm.setLineAmount(i, v),
+                                  ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.m),
                       ],
-                    const SizedBox(height: AppSpacing.l),
-                    SpendingMoneyBar(
-                      salaryPaisa: draft.salaryPaisa,
-                      allocatedPaisa: draft.allocatedPaisa,
-                    ),
-                    const SizedBox(height: AppSpacing.l),
                   ],
                   if (problems.isNotEmpty) ...[
                     ErrorBanner(message: problems.first),
@@ -178,17 +195,23 @@ class _SalaryConfirmScreenState extends State<SalaryConfirmScreen> {
                     isBusy: vm.isBusy,
                     onPressed: vm.canConfirm ? () => _confirm(vm) : null,
                   ),
-                  TextButton(
-                    onPressed: vm.isBusy ? null : () => _skip(vm),
-                    child: const Text('Skip this month'),
-                  ),
-                  TextButton(
-                    onPressed: vm.isBusy
-                        ? null
-                        : () =>
-                              Navigator.of(context)
-                                  .pop(SalaryPromptResult.remindLater),
-                    child: const Text('Remind me later'),
+                  const SizedBox(height: AppSpacing.xs),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      TextButton(
+                        onPressed: vm.isBusy ? null : () => _skip(vm),
+                        child: const Text('Skip this month'),
+                      ),
+                      TextButton(
+                        onPressed: vm.isBusy
+                            ? null
+                            : () => Navigator.of(
+                                context,
+                              ).pop(SalaryPromptResult.remindLater),
+                        child: const Text('Remind me later'),
+                      ),
+                    ],
                   ),
                 ],
               ),

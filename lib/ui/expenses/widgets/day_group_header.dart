@@ -32,12 +32,19 @@ class DayGroupHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.l, bottom: AppSpacing.xs),
       child: Row(
         children: [
           Expanded(
-            child: Text(_label, style: Theme.of(context).textTheme.titleSmall),
+            child: Text(
+              _label,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
           MoneyText(paisa: totalPaisa),
         ],
