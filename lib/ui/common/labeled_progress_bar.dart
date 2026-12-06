@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kharcha/ui/common/money_text.dart';
 import 'package:kharcha/ui/theme/app_radii.dart';
 import 'package:kharcha/ui/theme/app_spacing.dart';
+import 'package:kharcha/ui/theme/kharcha_colors.dart';
 
 class LabeledProgressBar extends StatelessWidget {
   const LabeledProgressBar({
@@ -19,12 +20,20 @@ class LabeledProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<KharchaColors>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
-            Expanded(child: Text(label)),
+            Expanded(
+              child: Text(
+                label,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
             MoneyText(paisa: paisa),
           ],
         ),
@@ -34,7 +43,8 @@ class LabeledProgressBar extends StatelessWidget {
           child: LinearProgressIndicator(
             value: fraction.clamp(0.0, 1.0),
             color: color,
-            minHeight: AppSpacing.s,
+            backgroundColor: colors.surfaceAlt,
+            minHeight: 6,
           ),
         ),
       ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kharcha/ui/theme/app_radii.dart';
 import 'package:kharcha/ui/theme/category_icons.dart';
 import 'package:kharcha/ui/theme/kharcha_colors.dart';
 
@@ -17,13 +18,20 @@ class CategoryAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<KharchaColors>()!;
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: colors.categoryColor(paletteIndex),
+    final color = colors.categoryColor(paletteIndex);
+    final size = radius * 2;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: AppRadii.small,
+      ),
+      alignment: Alignment.center,
       child: Icon(
         CategoryIcons.of(iconKey),
         size: radius,
-        color: Theme.of(context).colorScheme.surface,
+        color: color,
       ),
     );
   }

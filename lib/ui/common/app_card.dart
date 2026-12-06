@@ -3,10 +3,16 @@ import 'package:kharcha/ui/theme/app_radii.dart';
 import 'package:kharcha/ui/theme/app_spacing.dart';
 
 class AppCard extends StatelessWidget {
-  const AppCard({super.key, required this.child, this.onTap});
+  const AppCard({
+    super.key,
+    required this.child,
+    this.onTap,
+    this.padding = const EdgeInsets.all(AppSpacing.l),
+  });
 
   final Widget child;
   final VoidCallback? onTap;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +22,7 @@ class AppCard extends StatelessWidget {
         onTap: onTap,
         borderRadius: AppRadii.medium,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.l),
+          padding: padding,
           child: child,
         ),
       ),

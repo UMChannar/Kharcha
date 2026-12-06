@@ -11,20 +11,26 @@ class MoneyText extends StatelessWidget {
     this.size = MoneyTextSize.regular,
     this.colorBySign = false,
     this.showPaisa = false,
+    this.color,
   });
 
   final int paisa;
   final MoneyTextSize size;
   final bool colorBySign;
   final bool showPaisa;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    var style = size == MoneyTextSize.large
-        ? AppTextStyles.moneyLarge(textTheme)
-        : AppTextStyles.money(textTheme);
-    if (colorBySign && paisa != 0) {
+    var style = switch (size) {
+      MoneyTextSize.hero => AppTextStyles.moneyHero(textTheme),
+      MoneyTextSize.large => AppTextStyles.moneyLarge(textTheme),
+      MoneyTextSize.regular => AppTextStyles.money(textTheme),
+    };
+    if (color != null) {
+      style = style.copyWith(color: color);
+    } else if (colorBySign && paisa != 0) {
       final colors = Theme.of(context).extension<KharchaColors>()!;
       style = style.copyWith(
         color: paisa > 0 ? colors.positive : colors.negative,
@@ -33,6 +39,32 @@ class MoneyText extends StatelessWidget {
     final text = colorBySign
         ? MoneyFormatter.formatSigned(paisa, showPaisa: showPaisa)
         : MoneyFormatter.format(paisa, showPaisa: showPaisa);
+
+    if (size != MoneyTextSize.regular) {
+      final rsIdx = text.indexOf('Rs ');
+      if (rsIdx != -1) {
+        final prefix = text.substring(0, rsIdx + 3);
+        final digits = text.substring(rsIdx + 3);
+        final baseSize = style.fontSize ?? 24;
+        final baseColor = style.color ?? DefaultTextStyle.of(context).style.color;
+        return Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(
+                text: prefix,
+                style: style.copyWith(
+                  fontSize: baseSize * 0.62,
+                  fontWeight: FontWeight.w500,
+                  color: baseColor?.withValues(alpha: 0.72),
+                ),
+              ),
+              TextSpan(text: digits, style: style),
+            ],
+          ),
+        );
+      }
+    }
+
     return Text(text, style: style);
   }
 }

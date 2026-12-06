@@ -13,6 +13,7 @@ import 'package:kharcha/data/repositories/settings_repository.dart';
 import 'package:kharcha/ui/salary/salary_prompt_gate.dart';
 import 'package:kharcha/ui/shell/home_shell.dart';
 import 'package:kharcha/ui/theme/app_theme.dart';
+import 'package:kharcha/ui/theme/theme_mode_controller.dart';
 import 'package:provider/provider.dart';
 
 class KharchaApp extends StatelessWidget {
@@ -55,13 +56,17 @@ class KharchaApp extends StatelessWidget {
         Provider<RouteObserver<ModalRoute<Object?>>>(
           create: (_) => RouteObserver<ModalRoute<Object?>>(),
         ),
+        ChangeNotifierProvider<ThemeModeController>(
+          create: (_) => ThemeModeController()..load(),
+        ),
       ],
       child: Builder(
         builder: (context) => MaterialApp(
           title: 'Kharcha',
+          debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
-          themeMode: ThemeMode.system,
+          themeMode: context.watch<ThemeModeController>().mode,
           navigatorObservers: [
             context.read<RouteObserver<ModalRoute<Object?>>>(),
           ],

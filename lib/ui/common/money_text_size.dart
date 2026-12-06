@@ -1,1 +1,1 @@
-enum MoneyTextSize { regular, large }
+enum MoneyTextSize { regular, large, hero }
