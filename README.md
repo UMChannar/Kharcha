@@ -22,9 +22,13 @@ Android only: get the latest APK from the [Releases page](https://github.com/UMC
 
 ## Screenshots
 
-| Home | Spending | Salary day | Savings | Invest |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/home.png" width="200"> | <img src="docs/screenshots/spending.png" width="200"> | <img src="docs/screenshots/salary.png" width="200"> | <img src="docs/screenshots/savings.png" width="200"> | <img src="docs/screenshots/invest.png" width="200"> |
+| Home (Dark) | Home (Light) | Spending | Insights |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="200"> | <img src="docs/screenshots/light.png" width="200"> | <img src="docs/screenshots/spending.png" width="200"> | <img src="docs/screenshots/insights.png" width="200"> |
+
+| Salary day | Savings | Invest |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/salary.png" width="200"> | <img src="docs/screenshots/savings.png" width="200"> | <img src="docs/screenshots/invest.png" width="200"> |
 
 ## Features
 
@@ -54,8 +58,8 @@ Android only: get the latest APK from the [Releases page](https://github.com/UMC
 - Safe re-import: only imported records are replaced, your own entries are never touched.
 
 **Everywhere**
-- Pakistani lakh formatting (for example `Rs 1,23,456`).
-- Light and dark theme.
+- Pakistani lakh formatting with tabular numerals (for example `Rs 1,23,456`).
+- Light (Ivory Ledger), Dark (Obsidian Vault), and System theme switching in Settings & More.
 
 ## Privacy
 
